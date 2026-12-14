@@ -83,6 +83,10 @@ html.npk-on:not(#np_) #title-section.section.alt { background: #F2F2F2 !importan
 html.npk-on:not(#np_) .defaultpage.bg-cream { background: #F2F2F2 !important; }
 html.npk-on:not(#np_) .defaultpage.auth-page,
 html.npk-on:not(#np_) .defaultpage.auth-reg-page { background: #F2F2F2 !important; }
+/* the cream band at the foot of Member privileges, the cream Pre-sales page, and the About page's bands (about/np-about, #F5F5F7) */
+html.npk-on:not(#np_) .bottom-cta,
+html.npk-on:not(#np_) main.pl-page,
+html.npk-on:not(#np_) .npab .npab-band { background: #F2F2F2 !important; }
 
 /* ---- 4. homepage on phones: the headline at 31 px; Why enquire, How it works and Featured developers are not shown */
 @media (max-width: 767.98px) {
@@ -91,3 +95,5 @@ html.npk-on:not(#np_) .defaultpage.auth-reg-page { background: #F2F2F2 !importan
 	html.npk-on:not(#np_) #s4a,
 	html.npk-on:not(#np_) #s5 { display: none !important; }
 }
+/* the smallest phones (under 360 px wide): 28 px, so "e-Enquiry Platform for" stays on one line and the headline keeps its 3 lines */
+@media (max-width: 359.98px) { html.npk-on.nph-on:not(#np_) .hero .hero-title { font-size: 28px !important; } }
