@@ -191,7 +191,9 @@
     '@media (min-width:701px) and (max-height:760px){#np-potm .npp-body .npp-sw{bottom:13.5%}#np-potm .npp-body .npp-ew{bottom:5.5%}}@media (min-width:361px) and (max-width:700px){#np-potm .npp-body .npp-sw{bottom:13%}#np-potm .npp-body .npp-ew{bottom:4.2%}}',
     /* v13-6, phones: T Journey at the bottom; "from", the location line, the reward's second lines and the T Journey points show (points: 600 px
        tall and up); the photo is one line taller where the location line used to be hidden; "Artist's impression" sits beside the price */
-    '@media (max-width:700px){#np-potm .npp-band{grid-template-areas:"rw" "go" "tj"!important}#np-potm .npp-pr b .npp-from{display:inline!important}#np-potm .npp-pr>span{display:block!important;flex-basis:100%}#np-potm .npp-ph>.npp-imp{bottom:38px!important}#np-potm .npp-rwc .npp-op small{display:block!important}#np-potm .npp-tj ul{display:block!important}}@media (max-width:700px) and (max-height:700px){#np-potm .npp-ph{height:258px!important}#np-potm .npp-ph>.npp-imp{bottom:31px!important}}@media (max-width:700px) and (max-height:660px){#np-potm .npp-ph{height:228px!important}}@media (max-width:700px) and (max-height:599px){#np-potm .npp-tj ul{display:none!important}}#np-potm .npp-card{transition-property:opacity,transform,box-shadow,filter}',
+    '@media (max-width:700px){#np-potm .npp-band{grid-template-areas:"rw" "go" "tj"!important}#np-potm .npp-pr b .npp-from{display:inline!important}#np-potm .npp-pr>span{display:block!important;flex-basis:100%}#np-potm .npp-ph>.npp-imp{bottom:38px!important}#np-potm .npp-rwc .npp-op small{display:block!important}#np-potm .npp-tj ul{display:block!important}}@media (max-width:700px) and (max-height:700px){#np-potm .npp-ph{height:258px!important}#np-potm .npp-ph>.npp-imp{bottom:31px!important}}@media (max-width:700px) and (max-height:660px){#np-potm .npp-ph{height:228px!important}}@media (max-width:700px) and (max-height:599px){#np-potm .npp-tj ul{display:none!important}}#np-potm .npp-card{transition-property:opacity,transform,box-shadow,filter}\n' +
+    /* v13-15: while the card is measured (fitCard); the card's own opening transition is left alone */
+    '#np-potm .npp-card.npp-fit *,#np-potm .npp-card.npp-fit *::before,#np-potm .npp-card.npp-fit *::after{transition:none!important}',
     /* v13-7 (popup v9, owner 30 Nov), laptops + iPads: the arch stays put; the tagline in the top-right sky; the name bigger; phones unchanged */
     '@media (min-width:701px){#np-potm .npp-copy,#np-potm .npp-ttl{position:static}#np-potm .npp-wm{position:absolute;left:48px;top:268px;width:356px}#np-potm .npp-wm b{margin-top:9px}#np-potm .npp-ttl .npp-l1{position:absolute;left:356px;top:40px;width:360px}#np-potm .npp-ttl .npp-l2{display:block;margin:0}#np-potm .npp-ttl .npp-l2>span{position:absolute;left:536px;top:90px;width:244px;margin:0}#np-potm .npp-ttl .npp-arch{left:488px;top:205px;bottom:auto}#np-potm .npp-ttl .npp-acap{left:488px;top:417px;bottom:auto}#np-potm .npp-pr{position:absolute;left:48px;top:418px;margin:0;width:430px}#np-potm .npp-ttl .npp-l1,#np-potm .npp-ttl .npp-l2>span{filter:drop-shadow(0 2px 0 rgba(60,40,10,.3)) drop-shadow(0 4px 18px rgba(10,16,28,.55))}#np-potm .npp-card.npp-open .npp-ttl .npp-l1,#np-potm .npp-card.npp-open .npp-ttl .npp-l2>span{animation-name:npp-wipe9!important}}@media (min-width:701px) and (max-height:860px) and (min-height:761px){#np-potm .npp-wm{top:232px;width:320px}#np-potm .npp-ttl .npp-l1{left:416px;top:34px;width:320px}#np-potm .npp-ttl .npp-l2>span{left:576px;top:78px;width:212px}#np-potm .npp-ttl .npp-arch{left:448px;top:189px}#np-potm .npp-ttl .npp-acap{left:448px;top:364px}#np-potm .npp-pr{top:361px}}@media (min-width:701px) and (max-height:760px){#np-potm .npp-wm{top:154px;width:250px}#np-potm .npp-ttl .npp-l1{left:470px;top:24px;width:270px}#np-potm .npp-ttl .npp-l2>span{left:605px;top:58px;width:180px}#np-potm .npp-ttl .npp-arch{left:388px;top:151px}#np-potm .npp-pr{top:230px;width:310px;row-gap:6px}}@media (min-width:701px) and (max-width:999px) and (min-height:761px){#np-potm .npp-ttl .npp-l1{left:252px;top:36px;width:232px}#np-potm .npp-ttl .npp-l2>span{left:368px;top:68px;width:158px}}@keyframes npp-wipe9{from{clip-path:inset(-120% 100% -120% -12%)}to{clip-path:inset(-120% -12% -120% -12%)}}',
     /* v13-8 (popup v10, owner 1 Dec): the less-AI envelope */
@@ -371,6 +373,13 @@
     var can = window.CSS && window.CSS.supports && window.CSS.supports('zoom', '1');   // window.: CSS here is this file's own stylesheet text
     if (!can) { place(); return; }
     var pad = mq('(max-width:700px)') ? 24 : 32, z = f / hz, was = parseFloat(c.style.zoom) || 0;
+    // v13-15: nothing to do when the screen, the page scale and the card's own size are what they were at the last fit (the size
+    // watcher also fires for changes that do not matter). And no transitions inside the card while it is measured: in Firefox a
+    // zoom change starts the site's font-size transition on every element inside, the card's size then drifts for a moment, the
+    // size watcher sees that, and the fit would run again on every frame.
+    var key = function () { return innerWidth + 'x' + innerHeight + '|' + hz + '|' + f + '|' + c.offsetWidth + 'x' + c.offsetHeight; };
+    if (was && c.__nppFit === key()) return;
+    c.classList.add('npp-fit');
     c.style.zoom = z;
     var h = c.offsetHeight * z * hz, room = innerHeight - pad, nz = h > room ? Math.max(0.5, z * room / h) : z;   // screen px
     // v13-15: the estimate above is taken at full size, where narrow phones wrap more lines than they do once the card is smaller,
@@ -388,6 +397,8 @@
     if (was && Math.abs(nz - was) < 0.01 * was && (was <= nz || fits(was))) nz = was;
     c.style.zoom = nz;
     place();
+    c.__nppFit = key();              // reads the layout at the final size, with transitions still off ...
+    c.classList.remove('npp-fit');   // ... so that taking the class away has nothing to animate
   }
   var fq; function fitSoon() { if (!fq) fq = requestAnimationFrame(function () { fq = 0; fitCard(); }); }
   addEventListener('resize', fitSoon);
