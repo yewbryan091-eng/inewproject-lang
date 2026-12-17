@@ -1,0 +1,116 @@
+/* iNewProject . site look v1-1 (17 Dec 2026) = v1 + part 5 at the end (three small fixes). v1 (14 Dec 2026). Loaded from the admin Header Scripts box; works with look/np-look_v1-2.js, which puts
+   class npk-on on <html> (without that class nothing below applies: off switch window.NP_LOOK_OFF, or the script not loading).
+   The approved redesign, step 1 (owner + "iNewProject Website Redesign" PDF, 14 Dec 2026): one look on every page.
+   Two font families only: DM Serif Display for headings (done in the script: the site's heading font name is pointed at it),
+   DM Sans for everything else (below). No italics. Section backgrounds white / #F2F2F2 instead of peach and cream.
+   Layouts are not changed here. The project page and the log-in page get their own files later (steps 2 and 3). */
+
+/* ---- 1. everything that was set in Inter, Newsreader or Helvetica Neue -> DM Sans
+   (the site's own rules: style2026.css, style2026-projectdetails.css, style2026-project-enquiry.css, home-rewards.css,
+   mobile-drawer.css, the map's own messages; ours: listing/np-snav, form/np-form .npf-rk, listing/np-ebox .npe-ribbon,
+   search/np-searchcard .npx-l, home/np-rewardhint) */
+html.npk-on:not(#np_) .page,
+html.npk-on:not(#np_) .page button,
+html.npk-on:not(#np_) .section-nav,
+html.npk-on:not(#np_) .section-nav button,
+html.npk-on:not(#np_) .section-nav .snav-link,
+html.npk-on:not(#np_) .snav-link.newsreaderitalicfont,
+html.npk-on:not(#np_) .calc-input-row input,
+html.npk-on:not(#np_) .calc-input-row select,
+html.npk-on:not(#np_) .eq-input,
+html.npk-on:not(#np_) #ryi-form-modal .ryi-formgroup > label + input,
+html.npk-on:not(#np_) #ryi-form-modal .ryi-formgroup > label + textarea,
+html.npk-on:not(#np_) #ryi-form-modal .ryi-submitbtn,
+html.npk-on:not(#np_) .rwh-worth,
+html.npk-on:not(#np_) .rwh-worth small,
+html.npk-on:not(#np_) .rwh-big,
+html.npk-on:not(#np_) .rwh-or b,
+html.npk-on:not(#np_) .rwh-ribbon,
+html.npk-on:not(#np_) .searchForm input,
+html.npk-on:not(#np_) .searchForm select,
+html.npk-on:not(#np_) .filter-popup select,
+html.npk-on:not(#np_) .defaultpage #title-section .hero-title,
+html.npk-on:not(#np_) .defaultpage .section-nav,
+html.npk-on:not(#np_) .defaultpage .section-nav button,
+html.npk-on:not(#np_) .s2a-amp,
+html.npk-on:not(#np_) .mobile-drawer .close-drawer,
+html.npk-on:not(#np_) .mobile-filter .close-filter,
+html.npk-on:not(#np_) .npf-rk,
+html.npk-on:not(#np_) .npe-ribbon,
+html.npk-on:not(#np_) .npx-l,
+html.npk-on:not(#np_) .npr-hint,
+html.npk-on:not(#np_) .npr-hint span,
+html.npk-on:not(#np_) .maplibregl-map { font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif !important; }
+
+/* set in the heading font today, plain DM Sans in the approved screens: the title band of the text pages (How e-Enquiry Works,
+   Contact Us, the legal pages) and the homepage's live units number */
+html.npk-on:not(#np_) #title-section .sec-title,
+html.npk-on:not(#np_) #title-section .sec-title span,
+html.npk-on:not(#np_) .s2a-livenum { font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif !important; }
+
+/* plain today, headings in the approved screens: the About page's h1 and h2 (about/np-about) and the legal pages' section
+   headings (Terms of Use, Privacy Policy, e-Enquiry Reward Terms: their own style sets h2 to the body font) */
+html.npk-on:not(#np_) .npab h1,
+html.npk-on:not(#np_) .npab h2,
+html.npk-on:not(#np_) #content .np-legal h2 { font-family: 'Fraunces', 'DM Serif Display', Georgia, 'Songti SC', 'Noto Serif CJK SC', serif !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+
+/* the events pages' big title (Member privileges ...) was Helvetica Neue: a page heading, so the heading font */
+html.npk-on:not(#np_) .member-hero .hero-title,
+html.npk-on:not(#np_) .member-hero .hero-title .accent { font-family: 'Fraunces', 'DM Serif Display', Georgia, 'Songti SC', 'Noto Serif CJK SC', serif !important; }
+
+/* ---- 2. no italics anywhere (lettering inside pictures is not text and stays as drawn) */
+html.npk-on:not(#np_) body *:not(svg):not(svg *),
+html.npk-on:not(#np_) body *:not(svg):not(svg *)::before,
+html.npk-on:not(#np_) body *:not(svg):not(svg *)::after { font-style: normal !important; }   /* drawings (the Project of the Month medal's own lettering) are left as drawn */
+
+/* ---- 3. backgrounds: white and #F2F2F2, no peach or cream
+   Homepage, top to bottom: first section grey, rewards white, Featured new launches grey, reviews white, Move fast grey,
+   Why enquire white, How it works grey, Featured developers white. */
+html.npk-on.nph-on:not(#np_) .hero { background: #F2F2F2 !important; }
+html.npk-on:not(#np_) .rwh { background: #FFFFFF !important; }
+html.npk-on:not(#np_) #s6 { background: #F2F2F2 !important; }
+html.npk-on:not(#np_) #s7a { background: #FFFFFF !important; }
+html.npk-on:not(#np_) #s2a { background: #F2F2F2 !important; }
+html.npk-on:not(#np_) #s3a { background: #FFFFFF !important; }
+html.npk-on:not(#np_) #s4a { background: #F2F2F2 !important; }
+html.npk-on:not(#np_) #s5 { background: #FFFFFF !important; }
+/* the search bar's peach edge and warm shadow -> neutral */
+@media (min-width: 650px) { html.npk-on.nph-on:not(#np_) #searchWrap .search-bar { border-color: #E2E2E2 !important; box-shadow: 0 14px 36px rgba(0, 0, 0, .08) !important; } }
+@media (max-width: 649.9px) { html.npk-on.nph-on:not(#np_) #searchWrap .search-bar { border-color: #E2E2E2 !important; } }
+/* other pages: the cream page colour, the cream title band, the cream events page, the peach log-in / register page */
+html.npk-on:not(#np_) body { background-color: #FFFFFF !important; }
+html.npk-on:not(#np_) #title-section.section.alt { background: #F2F2F2 !important; }
+html.npk-on:not(#np_) .defaultpage.bg-cream { background: #F2F2F2 !important; }
+html.npk-on:not(#np_) .defaultpage.auth-page,
+html.npk-on:not(#np_) .defaultpage.auth-reg-page { background: #F2F2F2 !important; }
+/* the cream band at the foot of Member privileges, the cream Pre-sales page, and the About page's bands (about/np-about, #F5F5F7) */
+html.npk-on:not(#np_) .bottom-cta,
+html.npk-on:not(#np_) main.pl-page,
+html.npk-on:not(#np_) .npab .npab-band { background: #F2F2F2 !important; }
+
+/* ---- 4. homepage on phones: the headline at 31 px; Why enquire, How it works and Featured developers are not shown */
+@media (max-width: 767.98px) {
+	html.npk-on.nph-on:not(#np_) .hero .hero-title { font-size: 31px !important; line-height: 1.12 !important; }
+	html.npk-on:not(#np_) #s3a,
+	html.npk-on:not(#np_) #s4a,
+	html.npk-on:not(#np_) #s5 { display: none !important; }
+}
+/* the smallest phones (under 360 px wide): 28 px, so "e-Enquiry Platform for" stays on one line and the headline keeps its 3 lines */
+@media (max-width: 359.98px) { html.npk-on.nph-on:not(#np_) .hero .hero-title { font-size: 28px !important; } }
+
+/* ---- 5. small fixes (17 Dec 2026) */
+/* articles: a table wider than the page scrolls inside its own frame, so the page itself no longer slides sideways */
+@media (max-width: 767.98px) {
+	/* one very long word or link: broken only when it does not fit */
+	html.npk-on .article-body { overflow-wrap: break-word; }
+	html.npk-on .article-body table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-width: 0 !important; text-align: left; }
+	html.npk-on .article-body table [style*="justify"] { text-align: left !important; }
+}
+/* listing pages: a little air between the project's name and the gold badge when the badge sits on the line below */
+html.npk-on .hero-title.npp-named + .npp-ribbon { margin: 8px 0; }
+/* Bahasa Malaysia: every tab is narrower there, which squeezed the pink tab. It gets the same room as in English and Chinese */
+html.npk-on[data-np-lang="ms"] .section-nav .snav-link[onclick*="'e-enquiry'"] { padding-left: 22px; padding-right: 22px; }
+html.npk-on[data-np-lang="ms"] .section-nav .snav-link[onclick*="'booking'"] { padding-left: 1rem; padding-right: 1rem; }
+@media (max-width: 767.98px) {
+	html.npk-on[data-np-lang="ms"] .section-nav .snav-link[onclick*="'e-enquiry'"] { padding-right: 26px; }
+}
